@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senja Kopi & Angkringan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#FAF6F2;
+  --text:#2B1B17;
+  --primary:#8D6E63;
+  --accent:#C7A17A;
+  --card:#FFFFFF;
+  --shadow:0 25px 60px rgba(0,0,0,.18);
+  --radius:26px;
+}
+
+body.dark{
+  --bg:#0F0F0F;
+  --text:#F3F3F3;
+  --card:#1A1A1A;
+  --shadow:0 25px 70px rgba(0,0,0,.75);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Poppins,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.5s;
+}
+
+section{padding:110px 8%}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;left:0;width:100%;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:99;
+  transition:.4s;
+}
+nav.scrolled{
+  background:rgba(0,0,0,.06);
+  backdrop-filter:blur(10px);
+}
+.logo{
+  font-weight:700;
+  font-size:1.5rem;
+  color:var(--primary);
+}
+nav a{
+  margin-left:26px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+.toggle{
+  margin-left:24px;
+  font-size:1.3rem;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.hero h1{
+  font-size:4rem;
+  line-height:1.1;
+}
+.hero span{color:var(--primary)}
+.hero p{
+  margin:26px 0;
+  max-width:540px;
+  font-size:1.15rem;
+}
+.cta{
+  display:inline-block;
+  padding:16px 44px;
+  background:var(--primary);
+  color:#fff;
+  border-radius:50px;
+  text-decoration:none;
+  font-weight:600;
+  box-shadow:var(--shadow);
+  transition:.4s;
+}
+.cta.alt{
+  background:transparent;
+  color:var(--primary);
+  border:2px solid var(--primary);
+  margin-left:18px;
+}
+.cta:hover{transform:translateY(-6px)}
+
+.hero img{
+  width:100%;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  margin-bottom:80px;
+}
+.title h2{font-size:3rem}
+.title p{opacity:.7;margin-top:10px}
+
+/* INFO */
+.info{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:36px;
+}
+.card{
+  background:var(--card);
+  padding:38px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card h3{margin-bottom:12px}
+
+/* STORY */
+.story{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.story img{
+  width:100%;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* MENU */
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:36px;
+}
+.menu-item{
+  background:var(--card);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:.4s;
+}
+.menu-item:hover{transform:translateY(-10px)}
+.menu-item img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+}
+.menu-body{padding:24px}
+
+/* TESTIMONI */
+.testi{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:36px;
+}
+.quote{
+  background:var(--card);
+  padding:36px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  font-style:italic;
+}
+
+/* CTA SECTION */
+.visit{
+  background:linear-gradient(135deg,var(--primary),#5D4037);
+  color:#fff;
+  text-align:center;
+  padding:120px 8%;
+  border-radius:44px;
+}
+.visit p{margin:14px 0}
+
+/* FOOTER */
+footer{
+  padding:60px 8%;
+  text-align:center;
+  opacity:.7;
+}
+
+/* ANIM */
+.fade{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.fade.show{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero,.story{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<nav id="nav">
+  <div class="logo">Senja Kopi</div>
+  <div>
+    <a href="#tentang">Tentang</a>
+    <a href="#menu">Menu</a>
+    <a href="#kunjungi">Kunjungi</a>
+    <button class="toggle" id="toggle">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade">
+    <h1>Tempat Singgah<br><span>Menikmati Senja</span></h1>
+    <p>Kopi hangat, angkringan sederhana, dan suasana tenang untuk melepas lelah setelah hari panjang.</p>
+    <a href="#kunjungi" class="cta">Datang Sekarang</a>
+    <a href="#menu" class="cta alt">Lihat Menu</a>
+  </div>
+  <img class="fade" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+  <div class="title fade">
+    <h2>Tentang Kami</h2>
+    <p>Berangkat dari hal sederhana</p>
+  </div>
+  <div class="info">
+    <div class="card fade">
+      <h3>Kopi Lokal</h3>
+      <p>Biji kopi pilihan dari petani lokal dengan rasa seimbang.</p>
+    </div>
+    <div class="card fade">
+      <h3>Angkringan</h3>
+      <p>Nasi kucing, sate, dan jajanan hangat.</p>
+    </div>
+    <div class="card fade">
+      <h3>Suasana</h3>
+      <p>Tenang, santai, dan bersahabat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CERITA -->
+<section>
+  <div class="story">
+    <img class="fade" src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+    <div class="fade">
+      <h2>Lebih dari Sekadar Nongkrong</h2>
+      <p>Senja Kopi hadir sebagai ruang untuk berbagi cerita, bekerja santai, atau sekadar menikmati kopi hangat di malam hari.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="title fade">
+    <h2>Menu Favorit</h2>
+    <p>Pilihan yang sering dipesan</p>
+  </div>
+  <div class="menu">
+    <div class="menu-item fade">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+      <div class="menu-body">
+        <h3>Kopi Susu Aren</h3>
+        <p>Manis ringan dan creamy.</p>
+      </div>
+    </div>
+    <div class="menu-item fade">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae">
+      <div class="menu-body">
+        <h3>Nasi Kucing</h3>
+        <p>Sederhana, selalu pas.</p>
+      </div>
+    </div>
+    <div class="menu-item fade">
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0">
+      <div class="menu-body">
+        <h3>Sate & Gorengan</h3>
+        <p>Teman ngobrol malam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section>
+  <div class="title fade">
+    <h2>Kata Mereka</h2>
+    <p>Yang sering datang kembali</p>
+  </div>
+  <div class="testi">
+    <div class="quote fade">“Tempatnya tenang, kopinya pas.”</div>
+    <div class="quote fade">“Nasi kucingnya nagih, nongkrongnya betah.”</div>
+    <div class="quote fade">“Cocok buat istirahat habis kerja.”</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="visit" id="kunjungi">
+  <h2 class="fade">Kami Buka Setiap Hari</h2>
+  <p class="fade">Pukul 16.00 – 23.00</p>
+  <p class="fade">Jl. Contoh No.12</p>
+  <a href="#" class="cta fade">Hubungi via WhatsApp</a>
+</section>
+
+<footer>
+  © 2026 Senja Kopi & Angkringan
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>50));
+
+const io=new IntersectionObserver(e=>{
+  e.forEach(x=>x.isIntersecting&&x.target.classList.add('show'))
+},{threshold:.2});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+
+const toggle=document.getElementById('toggle');
+if(localStorage.theme==="dark"){document.body.classList.add("dark");toggle.textContent="☀️"}
+toggle.onclick=()=>{
+  document.body.classList.toggle("dark");
+  const d=document.body.classList.contains("dark");
+  toggle.textContent=d?"☀️":"🌙";
+  localStorage.theme=d?"dark":"light";
+}
+</script>
+
+</body>
+</html>
